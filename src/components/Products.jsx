@@ -124,7 +124,6 @@ const Products =() => {
         <div className="lg:px-14 sm:px-3 py-10 
         2xl: mx-auto w-[90%]
         flex justify-center items-center ">
-            <Toaster/>
            <div>
                 {isLoading ? (
                     <div className="text-slate-700 text-lg font-medium">
@@ -138,6 +137,7 @@ const Products =() => {
                     </div>
                 ):(
                     <div className="min-h-170">
+                        <h2 className="flex  justify-center text-5xl font-bold text-slate-800 bg-amber-100 border rounded-xl px-3 py-2">Ecommerce Shop</h2>
                         <div className="pb-6 pt-4 grid 
                                         xl:grid-cols-8
                                         lg:grid-cols-6
