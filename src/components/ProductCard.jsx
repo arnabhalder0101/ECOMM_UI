@@ -2,6 +2,7 @@ import { useState } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { BiRupee } from "react-icons/bi";
 import { FaShoppingCart } from "react-icons/fa";
+import ProductViewModal from "./ProductViewModal";
 
 const ProductCard =(
     {productId, productName, image, description,
@@ -18,8 +19,8 @@ const ProductCard =(
 
         return  (
             <div className="border rounded-xl shadow-xl 
-             overflow-hidden transition-shadow duration-300 px-1.5 py-1 ">
-               <Toaster/>
+             overflow-hidden transition-shadow duration-300 px-1.5 py-1 " >
+               
                 <div onClick={()=> {
                     handleProductView({
                         id: productId, productName, image, description,
@@ -44,7 +45,13 @@ const ProductCard =(
                         (productName)}
                     </h2>
                 </div>
-                <div className="min-h-15 max-h-15">
+                <div className="min-h-15 max-h-15" onClick={()=> {
+                    handleProductView({
+                        id: productId, productName, image, description,
+                        quantity, price, discount, specialPrice
+                    })
+                    
+                }} >
                     <h4 className="text-sm text-gray-600">
                         {description.length>40 ? 
                         (description.slice(0,40))+"...":
@@ -83,6 +90,12 @@ const ProductCard =(
                         {isAvailable ? "Add to Cart" : "Stock Out"}
                 </button>
 
+                <ProductViewModal
+                open={openProductViewModal}
+                setOpen={setOpenProductViewModal}
+                product={selectedViewProduct}
+                isAvailable={isAvailable}
+                />
                 
             </div>
         )
