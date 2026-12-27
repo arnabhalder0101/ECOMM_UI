@@ -58,7 +58,7 @@ const ProductCard =(
                         (description)}
                     </h4>
                 </div>
-
+            <div>
                 {specialPrice ? (
                     <div className="flex flex-col">
                         
@@ -78,6 +78,7 @@ const ProductCard =(
                         </span>
                     </div>
                 )}
+            </div>
 
                 <button onClick={()=>{}}
                     disabled={!isAvailable}
