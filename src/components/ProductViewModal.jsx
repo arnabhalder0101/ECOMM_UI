@@ -8,8 +8,8 @@ import { TbClockEdit } from 'react-icons/tb';
 
 function ProductViewModal({open, setOpen,product, isAvailable}) {
   
-    const {productId, productName, image, description,
-        quantity, price, discount, specialPrice} = product;
+    const {id: productId, productName, productDescription,productImage,
+        productQuantity, productPrice, productDiscount, productSpecialPrice} = product;
     const handleClickOpen = () => {
         setOpen(true);
     }
@@ -25,10 +25,10 @@ function ProductViewModal({open, setOpen,product, isAvailable}) {
               className="p-4 relative transform overflow-hidden rounded-lg bg-white shadow-xl transition-all md:max-w-155 md:min-w-155 w-full"
             >
 
-              {image && (
+              {productImage && (
                 
                  <div className='flex justify-center aspect-3/2'>
-                   <img src={image} alt={productName} 
+                   <img src={productImage} alt={productName} 
                    className="" />
 
                  </div> 
@@ -41,24 +41,24 @@ function ProductViewModal({open, setOpen,product, isAvailable}) {
                 
                 <div className='flex justify-between'>
                   <div>
-                      {specialPrice ? (
+                      {productSpecialPrice ? (
                           <div className="flex">
                               
                               <span className=" inline-flex text-gray-600 line-through">
                                     <BiRupee className="text-sm mr-0.5"/>
-                                    {Number(price).toFixed(2)}
+                                    {Number(productPrice).toFixed(2)}
                               </span>
                               <span className="inline-flex text-xl font-bold text-slate-600 ">
                                   <BiRupee className="text-2xl mr-1"/>
-                                  {Number(specialPrice).toFixed(2)}
+                                  {Number(productSpecialPrice).toFixed(2)}
                               </span>
                           </div>
                       ) : (
                           <div className="flex flex-col">
                               <span className="inline-flex text-gray-600">
-                                  <BiRupee/> {price}</span>
+                                  <BiRupee/> {productPrice}</span>
                               <span className="inline-flex text-xl font-bold text-slate-600 ">
-                                  <BiRupee/> {Number(price).toFixed(2)}
+                                  <BiRupee/> {Number(productPrice).toFixed(2)}
                               </span>
                           </div>
                       )}
@@ -81,7 +81,7 @@ function ProductViewModal({open, setOpen,product, isAvailable}) {
                 <Divider></Divider>
 
                 <p className="mt-2 lg:text-3xl sm:text-xl md:text-2xl font-light leading-6 mb-4">
-                  {description}
+                  {productDescription}
                 </p>
               </div>
 
