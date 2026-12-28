@@ -1,4 +1,3 @@
-import { PiHandWaving } from 'react-icons/pi'
 import './App.css'
 import Products from './components/Products'
 
