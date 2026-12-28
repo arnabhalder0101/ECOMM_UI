@@ -40,8 +40,8 @@ const ProductCard =(
                     })
                     // toast({productName}+ " is clicked")
                 }} >
-                        {productName.length>12 ? 
-                        (productName.slice(0,12))+"...":
+                        {productName.length>30 ? 
+                        (productName.slice(0,30))+"...":
                         (productName)}
                     </h2>
                 </div>
@@ -53,7 +53,7 @@ const ProductCard =(
                     
                 }} >
                     <h4 className="text-sm text-gray-600">
-                        {productDescription.length>40 ? 
+                        {productDescription?.length>40 ? 
                         (productDescription.slice(0,40))+"...":
                         (productDescription)}
                     </h4>
