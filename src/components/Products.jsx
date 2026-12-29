@@ -5,6 +5,7 @@ import { Toaster } from "react-hot-toast";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { fetchProducts } from "../store/actions";
+import Filter from "./Filter";
 
 const Products =() => {
 
@@ -22,12 +23,12 @@ const Products =() => {
     }, [dispatch]);
 
     return (
-        <div className="lg:px-14 sm:px-3 py-10 
-        2xl:mx-auto 
-        mx-auto
-        w-[90%]
+        <div className="mt-4
+        px-8
+        w-full
         flex justify-center items-center ">
            <div>
+                <Filter></Filter>
                 {isLoading ? (
                     <div className="text-slate-700 text-lg font-medium">
                         
