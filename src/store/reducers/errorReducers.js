@@ -28,5 +28,4 @@ export const errorReducer =(state = initialState, action) =>{
             return state;
     }
     
-    return state;
 };

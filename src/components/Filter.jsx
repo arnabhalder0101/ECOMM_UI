@@ -1,15 +1,23 @@
-import { FormControl, InputLabel, Select } from "@mui/material";
-import { useState } from "react";
+import { FormControl, InputLabel, MenuItem, Select } from "@mui/material";
+import { useEffect, useState } from "react";
 import { FaSearch } from "react-icons/fa";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchCategories } from "../store/actions";
 
 const Filter = () =>{
-    const categories = [
-        {categoryId:1, categoryname:"Electronics"},
-        {categoryId:2, categoryname:"Clothings"},
-        {categoryId:3, categoryname:"Books"},
-        {categoryId:4, categoryname:"Furniture"},
-        {categoryId:5, categoryname:"Toys"},
-    ];
+    // const categories = [
+    //     {categoryId:1, categoryName:"Electronics"},
+    //     {categoryId:2, categoryName:"Clothings"},
+    //     {categoryId:3, categoryName:"Books"},
+    //     {categoryId:4, categoryName:"Furniture"},
+    //     {categoryId:5, categoryName:"Toys"},
+    // ];
+
+    const {categories} = useSelector((state) => state.categories );
+    const dispatch = useDispatch();
+    useEffect(()=>{
+        dispatch(fetchCategories());
+    }, [dispatch]);
 
     const [category, setCategory] = useState("ALL");
 
@@ -33,17 +41,27 @@ const Filter = () =>{
             </div>
 
 
-            {/* <div className="flex sm:flex-row flex-col gap-4 items-center">
-                <FormControl variant="" size="small">
+            <div className="flex sm:flex-row flex-col gap-4 items-center">
+                <FormControl variant="outlined" size="small" className="min-w-36">
                     <InputLabel>Category</InputLabel>
                     <Select
                         labelId="select-category"
                         value={category}
                         onChange={handleCategory}
                         label="Category"
-                    ></Select>
+                    >
+                        <MenuItem value="ALL">All</MenuItem>
+                        {categories && categories.map((item) => (
+                            <MenuItem value={item.categoryName} key={item.categoryId}>
+                                {item.categoryName}</MenuItem>
+
+                        ))}
+
+
+                    </Select>
+                    
                 </FormControl>
-            </div> */}
+            </div>
         </div>
     );
 
