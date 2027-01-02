@@ -1,10 +1,10 @@
 import api from "../../api/api"
 
-export const fetchProducts = ()=> async(dispatch)=>{
+export const fetchProducts = (queryStringURL)=> async(dispatch)=>{
     try {
         dispatch({type:"IS_FETCHING"});
 
-        const {data} = await api.get(`/public/product`);
+        const {data} = await api.get(`/public/product?${queryStringURL}`);
         dispatch({
             type: "FETCH_PRODUCTS",
             payload: data.content,

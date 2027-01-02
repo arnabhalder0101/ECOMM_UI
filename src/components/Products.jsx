@@ -6,6 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { fetchProducts } from "../store/actions";
 import Filter from "./Filter";
+import useProductFilter from "./useProductFilter";
 
 const Products =() => {
 
@@ -17,10 +18,11 @@ const Products =() => {
     )
 
     const dispatch = useDispatch();
+    useProductFilter();
 
-    useEffect(() => {
-        dispatch(fetchProducts());
-    }, [dispatch]);
+    // useEffect(() => {
+    //     dispatch(fetchProducts(''));
+    // }, [dispatch]);
 
     return (
         <div className="mt-4
