@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import { fetchProducts } from "../store/actions";
 import Filter from "./Filter";
 import useProductFilter from "./useProductFilter";
+import Loader from "./Loader";
 
 const Products =() => {
 
@@ -32,9 +33,9 @@ const Products =() => {
            <div>
                 <Filter></Filter>
                 {isLoading ? (
-                    <div className="text-slate-700 text-lg font-medium">
-                        
-                        <span>Loading ...</span>
+                    <div className="text-slate-700 text-lg 
+                    font-medium ">
+                        <Loader text={"Fetching Products..."}/>
                     </div>
                 ): errorMessage ? (
                     <div className="flex justify-center items-center h-200px">
