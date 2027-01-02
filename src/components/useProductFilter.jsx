@@ -18,9 +18,11 @@ const useProductFilter = () =>{
         const sortOrder = searchParams.get("sortOrder") || "ASC";
         const category = searchParams.get("category") || null;
         const keyword = searchParams.get("keyword") || null;
+        const pageSize = searchParams.get("pageSize") || "10";
 
         params.set("sortBy", "productPrice");
         params.set("sortOrder", sortOrder);
+        params.set("pageSize", pageSize);
         if(category){
             params.set("category", category);
         }

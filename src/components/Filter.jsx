@@ -10,12 +10,15 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 const Filter = () =>{
     
+    const pageSizeList = [10, 20, 50, 100];
+    
     const {categories} = useSelector((state) => state.categories );
     const dispatch = useDispatch();
     
     const [category, setCategory] = useState("ALL");
     const [sortOrder, setSortOrder] = useState("ASC");
     const [searchTerm, setSearchTerm] = useState("");
+    const [pageSize, setPageSize] = useState(10);
     
     const [searchParams] = useSearchParams();
     const pathName = useLocation().pathname;
@@ -33,6 +36,16 @@ const Filter = () =>{
       
         setCategory(event.target.value);
         toast.success(`${selectedCategory} Selected`);
+    }
+
+    const handlePageSize = (event) =>{
+        const selectedSize = event.target.value;
+        params.set("pageSize", selectedSize);
+
+        navgate(`${pathName}?${params}`);
+
+        setPageSize(event.target.value);
+        toast.success(`${selectedSize} Selected`);
     }
 
     const toggleSortOrder = () => {
@@ -65,9 +78,11 @@ const Filter = () =>{
         const currentCategory = searchParams.get("category") || "ALL";
         const currentSortOrder = searchParams.get("sortOrder") || "ASC";
         const currentSearchTerm = searchParams.get("keyword") || "";
+        const currentPageSize = searchParams.get("pageSize") || "10";
         setCategory(currentCategory);
         setSearchTerm(currentSearchTerm);
         setSortOrder(currentSortOrder);
+        setPageSize(currentPageSize);
     }, [searchParams]);
 
     useEffect(() =>{
@@ -117,12 +132,32 @@ const Filter = () =>{
                         value={category}
                         onChange={handleCategory}
                         label="Category"
-                        className="min-w-70 text-slate-800 border-slate-600:"
+                        className="min-w-50 text-slate-800 border-slate-600:"
                     >
                         <MenuItem value="ALL">All</MenuItem>
                         {categories && categories.map((item) => (
                             <MenuItem value={item.categoryName} key={item.categoryId}>
                                 {item.categoryName}</MenuItem>
+
+                        ))}
+                    </Select>
+                    
+                </FormControl>
+
+                <FormControl variant="outlined" size="small"
+                 className="text-slate-800 border-slate-700   ">
+                    <InputLabel id="select-Size">Page Size</InputLabel>
+                    <Select
+                        labelId="select-Size"
+                        value={pageSize}
+                        onChange={handlePageSize}
+                        label="PageSize"
+                        className="min-w-25 text-slate-800 border-slate-600:"
+                    >
+                        {pageSizeList && pageSizeList.map((item) => (
+                            <MenuItem value={item} key={item}>
+                                {item}
+                            </MenuItem>
 
                         ))}
                     </Select>

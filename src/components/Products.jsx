@@ -21,7 +21,7 @@ const Products =() => {
     useProductFilter();
 
     // useEffect(() => {
-    //     dispatch(fetchProducts(''));
+    //     dispatch(fetchProducts());
     // }, [dispatch]);
 
     return (
