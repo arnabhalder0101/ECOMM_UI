@@ -63,6 +63,7 @@ const Filter = () =>{
         params.delete("category");
         params.delete("sortOrder");
         params.delete("keyword");
+        params.delete("pageSize");
         navgate(`${pathName}?${params}`);
     }
 
@@ -132,7 +133,7 @@ const Filter = () =>{
                         value={category}
                         onChange={handleCategory}
                         label="Category"
-                        className="min-w-50 text-slate-800 border-slate-600:"
+                        className="min-w-40 text-slate-800 border-slate-600:"
                     >
                         <MenuItem value="ALL">All</MenuItem>
                         {categories && categories.map((item) => (
